@@ -1,91 +1,236 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Source of https://londonbustimes.com/policy.html, the one privacy policy for the Android and iOS apps.
+  londonbustimes.com isn't hosted from this repo: the owner uploads this file by hand.
+  Keep it in step with docs/ios-privacy-label.md and Play's Data safety form. A change to what the app
+  collects or sends updates this page in the same PR as the label doc, and bumps "Last updated".
+-->
+<html lang="en-GB">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <title>Privacy Policy</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Privacy policy · London Bus Times</title>
         <style>
+            :root {
+                color-scheme: light dark;
+            }
             body {
-                font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-                padding: 1em;
+                font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+                line-height: 1.5;
+                max-width: 44em;
+                margin: 0 auto;
+                padding: 1em 1.25em 3em;
+            }
+            h1 {
+                font-size: 1.6em;
+                margin-bottom: 0.2em;
+            }
+            h2 {
+                font-size: 1.2em;
+                margin-top: 1.8em;
+            }
+            .updated {
+                margin-top: 0;
+                opacity: 0.7;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                font-size: 0.95em;
+            }
+            th,
+            td {
+                border: 1px solid rgba(128, 128, 128, 0.4);
+                padding: 0.5em;
+                text-align: left;
+                vertical-align: top;
+            }
+            .table-scroll {
+                overflow-x: auto;
             }
         </style>
     </head>
     <body>
-        <h2>Privacy Policy</h2>
-        <p>Leon Todd built the London Bus Times app as an Ad Supported app. This SERVICE is provided by Leon Todd at no cost and is intended for use as is.</p>
-        <p>This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.</p>
+        <h1>Privacy policy</h1>
+        <p class="updated">London Bus Times for Android, iPhone and iPad. Last updated 2 December 2026.</p>
+
         <p>
-            If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or
-            share your information with anyone except as described in this Privacy Policy.
+            London Bus Times is made by Leon Todd, an independent developer in the United Kingdom ("I" below). This policy covers the app on both Google Play and the App Store. It explains what leaves your phone, who receives it, why,
+            how long it's kept and how to change your mind.
         </p>
-        <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at London Bus Times unless otherwise defined in this Privacy Policy.</p>
-        <p><strong>Information Collection and Use</strong></p>
         <p>
-            For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information, including but not limited to Android Advertising Identifier. The information that I request will
-            be retained on your device and is not collected by me in any way.
+            The app has no accounts. It never asks for your name, email address or phone number, and nothing it sends contains them.
         </p>
-        <p>The app does use third party services that may collect information used to identify you.</p>
-        <div>
-            <p>Link to privacy policy of third party service providers used by the app</p>
-            <ul>
-                <li><a href="https://www.google.com/policies/privacy/" target="_blank">Google Play Services</a></li>
-                <li><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank">AdMob</a></li>
-                <li><a href="https://firebase.google.com/policies/analytics" target="_blank">Firebase Analytics</a></li>
-                <li><a href="https://fabric.io/privacy" target="_blank">Fabric</a></li>
-                <li><a href="http://try.crashlytics.com/terms/privacy-policy.pdf" target="_blank">Crashlytics</a></li>
-                <!---->
-            </ul>
-        </div>
-        <p><strong>Log Data</strong></p>
-        <p>
-            I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as
-            your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and other statistics.
-        </p>
-        <p><strong>Cookies</strong></p>
-        <p>Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.</p>
-        <p>
-            This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse
-            these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
-        </p>
-        <p><strong>Service Providers</strong></p>
-        <p>I may employ third-party companies and individuals due to the following reasons:</p>
+
+        <h2>In short</h2>
         <ul>
-            <li>To facilitate our Service;</li>
-            <li>To provide the Service on our behalf;</li>
-            <li>To perform Service-related services; or</li>
-            <li>To assist us in analyzing how our Service is used.</li>
+            <li>Your location stays on your phone. It's used to show the stops near you and is never sent anywhere by the app.</li>
+            <li>To show live arrivals, the app asks Transport for London and the app's own live-bus server about the stops, routes and buses you look at.</li>
+            <li>Google Analytics for Firebase records how the app is used, and Firebase Crashlytics records crashes, so that I can fix and improve the app.</li>
+            <li>If you see ads, Google's AdMob shows them. It can use your phone's advertising identifier, subject to your answers in the consent form and, on iPhone, Apple's tracking prompt.</li>
+            <li>Plus is sold and handled by Apple and Google. I never see your payment details, and the app keeps no receipts.</li>
+        </ul>
+
+        <h2>Your location stays on your phone</h2>
+        <p>
+            If you allow location access, the app uses it to centre the map on you and to sort nearby stops, which it looks up in a database of London's bus stops stored on your phone. Your location isn't sent to me, saved, or added to
+            analytics or crash reports. Location access is optional: everything else works without it, and you can turn it off at any time in your phone's settings or in the app's Settings.
+        </p>
+        <p>
+            Your phone's own location service (Google Play services on Android, Core Location on iPhone) works out where you are under your phone's settings. Analytics records only whether location access is allowed, not where you are.
+        </p>
+
+        <h2>What leaves your phone, and who receives it</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Who</th>
+                        <th>What, and why</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Transport for London (TfL)</td>
+                        <td>
+                            The stop, route or bus you look at, to fetch its live arrivals, route and service disruptions. Home screen widgets on Android ask for their stop's arrivals in the background. No location is sent. TfL's
+                            servers see your IP address, as any web server does. See <a href="https://tfl.gov.uk/corporate/privacy-and-cookies/">TfL's privacy policy</a>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>The app's live-bus server (api.londonbustimes.com)</td>
+                        <td>
+                            The route or bus whose live positions you open. No location is sent, and the app's server code records nothing about requests. Its hosting and network providers see your IP address to deliver the response,
+                            and may keep it in their standard access logs.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>The app's data server (data.londonbustimes.com)</td>
+                        <td>
+                            At most once a day when you open the app, it checks for and downloads updated stop and timetable data. Nothing about you or your location is sent. Its hosting and network providers see your IP address to deliver the
+                            download.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Google Analytics for Firebase</td>
+                        <td>
+                            How the app is used: the screens you open (with the stop, route or bus shown), the stops and routes you select, the words you type into the app's search, use of the Plus screen and whether a purchase
+                            completed, how many widgets you have (Android), whether you have Plus or see ads, and whether location access is allowed. It also records app opens and sessions, and measures purchases made in the app
+                            (the product, its price and currency, not who paid). These are tied to an app instance identifier created for each installation, and to your phone's advertising identifier where allowed (see below).
+                            Google estimates your general area (such as the city) from your IP address. I use this to understand which features are used and to improve the app.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Crashlytics</td>
+                        <td>
+                            Crash reports and error logs: what went wrong, the app and operating system version, the device model, and whether you have Plus or see ads. They aren't linked to you. I use them to fix bugs.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Performance Monitoring (Android only)</td>
+                        <td>How quickly the app starts, draws screens and completes network requests, with the device model and app version. I use it to make the app faster.</td>
+                    </tr>
+                    <tr>
+                        <td>Google AdMob, and its ad partners (only if you see ads)</td>
+                        <td>
+                            To choose, show and measure ads: your phone's advertising identifier (where allowed), your IP address (from which Google may estimate your general location), information about your device and the app,
+                            the ads you see and tap, and ad performance and diagnostics. The app adds nothing about you to an ad request: no location, no search terms. On Android, AdMob may let Meta Audience Network bid to
+                            show an ad. Google's User Messaging Platform shows the consent form and stores your answers on your phone. See
+                            <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and
+                            <a href="https://www.facebook.com/privacy/policy/">Meta's privacy policy</a>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Apple and Google Play</td>
+                        <td>
+                            Subscriptions, purchases and restores, and the "rate this app" prompt, which the stores handle themselves. The map is Google Maps on Android and Apple Maps on iPhone and iPad, whose map images are loaded
+                            from Google or Apple. See <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            I don't sell your data, and I don't receive anything that identifies you by name. Firebase's own handling of data is described in
+            <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.
+        </p>
+
+        <h2>The advertising identifier, App tracking and the consent form</h2>
+        <p>
+            The app is free and paid for by a banner ad. Your phone has an advertising identifier: the Android advertising ID, or on iPhone and iPad Apple's Identifier for Advertisers (IDFA). AdMob can use it to show more relevant
+            ads and to measure them, and Google Analytics for Firebase can use it to measure ads and usage.
+        </p>
+        <ul>
+            <li>
+                <strong>The consent form.</strong> In the UK, the European Economic Area and Switzerland, before any ad loads, Google's consent form asks how ads may use your data. If you decline, you may see less relevant ads or a
+                limited set of ads, and nothing in the app is locked. Your answers also tell Google Analytics whether it may store identifiers for analytics.
+            </li>
+            <li>
+                <strong>App tracking on iPhone and iPad.</strong> After the consent form, where it's shown, Apple's prompt asks whether the app may track your activity across other companies' apps and websites. The IDFA is only shared
+                if you allow it. You can change your answer at any time in Settings &gt; Privacy &amp; Security &gt; Tracking. The App Store says this app may track you because the ads can use the IDFA once you allow it.
+            </li>
+            <li>
+                <strong>On Android</strong>, you can reset or delete your advertising ID in your phone's settings (usually under Privacy &gt; Ads, or Google &gt; Ads).
+            </li>
+            <li>
+                <strong>Changing your mind.</strong> Open the app's Settings and tap <strong>Privacy options</strong> to review your answers and withdraw or change your consent. The row appears wherever the consent form applies and
+                you see ads.
+            </li>
+            <li>With Plus or Lifetime ad-free, the app shows no ads, doesn't start the ad software and never shows the consent form.</li>
+        </ul>
+
+        <h2>Plus and purchases</h2>
+        <p>
+            Plus is a subscription that removes ads (and on Android adds home screen widgets). It's sold through the App Store by Apple and through Google Play by Google, who take payment and handle renewals, cancellations and
+            refunds. I never see your card, your Apple ID or your Google account.
+        </p>
+        <p>
+            The app checks with the store, on your phone, whether you have Plus, and remembers the answer so it works offline. No receipt or purchase token is sent to me or to any server of mine, and there's no account to link it
+            to. Google Analytics records that a purchase was made, as described above.
+        </p>
+
+        <h2>What stays on your phone</h2>
+        <p>
+            Your favourite stops, recent searches, settings, widget choices, consent answers and whether you have Plus are stored only on your phone. You can clear favourites and recent searches in the app's Settings. Uninstalling
+            the app deletes all of it.
+        </p>
+        <p>
+            Settings &gt; Contact the developer opens your own email app. If you email me, I receive your email address and what you write, and I use them only to reply.
+        </p>
+
+        <h2>How long data is kept</h2>
+        <ul>
+            <li>Google Analytics: event data for 2 months, and data about each app installation for 14 months after it was last used. After that, only totals that identify no one remain.</li>
+            <li>Firebase Crashlytics: crash reports for 90 days.</li>
+            <li>Firebase Performance Monitoring: 30 days for data associated with an IP address, and 60 days for other performance data.</li>
+            <li>The live-bus and data servers' own code records nothing about requests. Their hosting providers' access logs follow those providers' standard retention.</li>
+            <li>Google and Meta keep advertising data under their own policies, linked above.</li>
+            <li>Support emails: only as long as needed to answer them.</li>
+        </ul>
+
+        <h2>Your choices and your rights</h2>
+        <ul>
+            <li>Withdraw or change ad consent with <strong>Privacy options</strong> in the app's Settings.</li>
+            <li>Allow or stop App tracking in your iPhone's Settings &gt; Privacy &amp; Security &gt; Tracking, or reset your Android advertising ID.</li>
+            <li>Turn off location access at any time.</li>
+            <li>Get Plus to stop ads and the ad software altogether.</li>
+            <li>Uninstall the app to delete everything on your phone and start a new app instance identifier. The old one's analytics data then expires as above.</li>
         </ul>
         <p>
-            I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the
-            information for any other purpose.
+            You can ask me for a copy of your data, or for it to be corrected or deleted, by emailing the address below. Because the app has no accounts, the data held by Google isn't linked to your name or email address, so I'll
+            explain what I can find and remove from what you tell me. If you're in the UK and unhappy with how I've handled your data, you can complain to the
+            <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.
         </p>
-        <p><strong>Security</strong></p>
+
+        <h2>Children</h2>
+        <p>The app isn't directed at children under 13, and I don't knowingly collect personal information from them. If you think a child has sent me personal information, email me and I'll delete it.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>When what the app collects changes, this page changes with it, and the date at the top is updated.</p>
+
+        <h2>Contact</h2>
         <p>
-            I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic
-            storage is 100% secure and reliable, and I cannot guarantee its absolute security.
-        </p>
-        <p><strong>Links to Other Sites</strong></p>
-        <p>
-            This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy
-            Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
-        </p>
-        <p><strong>Children’s Privacy</strong></p>
-        <p>
-            These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under 13. In the case I discover that a child under 13 has provided me with personal
-            information, I immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so that I will be able to do necessary
-            actions.
-        </p>
-        <p><strong>Changes to This Privacy Policy</strong></p>
-        <p>
-            I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page. These changes are
-            effective immediately after they are posted on this page.
-        </p>
-        <p><strong>Contact Us</strong></p>
-        <p>If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me.</p>
-        <p>
-            This privacy policy page was created at <a href="https://privacypolicytemplate.net" target="_blank">privacypolicytemplate.net</a> and modified/generated by
-            <a href="https://app-privacy-policy-generator.firebaseapp.com/" target="_blank">App Privacy Policy Generator</a>
+            Email <a href="mailto:leontodd0+lbt@gmail.com">leontodd0+lbt@gmail.com</a>, or tap Contact the developer in the app's Settings. Help with the app and with Plus is on the <a href="support.html">support page</a>.
         </p>
     </body>
 </html>
