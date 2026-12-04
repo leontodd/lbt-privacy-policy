@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<!--
+  Source of https://londonbustimes.com/, the app's homepage. Served from the lbt-privacy-policy repo's GitHub Pages
+  with website/assets/; publish it as docs/website.md describes.
+  Copy follows docs/store-listing-spec.md: no superlatives, nothing official, "TfL" only in the credit. The store badges
+  are the official artwork, unaltered: Apple's from its marketing tools, Google's from its badge generator.
+-->
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>London Bus Times: Live bus arrivals and route map</title>
+        <meta name="description" content="Live bus arrivals for stops near you. Watch your next bus move on the route map. For Android, iPhone and iPad." />
+        <meta name="theme-color" content="#f44336" />
+        <meta name="apple-itunes-app" content="app-id=6841847134" />
+        <link rel="canonical" href="https://londonbustimes.com/" />
+        <link rel="icon" type="image/png" href="assets/favicon.png" />
+        <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="London Bus Times" />
+        <meta property="og:description" content="Live bus arrivals for stops near you. Watch your next bus move on the route map." />
+        <meta property="og:url" content="https://londonbustimes.com/" />
+        <meta property="og:image" content="https://londonbustimes.com/assets/social.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="preload" href="assets/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+        <style>
+            @font-face {
+                font-family: "Inter Tight";
+                font-style: normal;
+                font-weight: 100 900;
+                font-display: swap;
+                src: url("assets/inter-tight-latin.woff2") format("woff2");
+            }
+            :root {
+                color-scheme: light dark;
+                --red: #f44336;
+                --ink: #101216;
+                --bg: #ffffff;
+                --text: #1b1d22;
+                --muted: #5d6168;
+                            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #121418;
+                    --text: #f2f2f3;
+                    --muted: #a5a9b0;
+                                    }
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+            }
+            body {
+                font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.5;
+                -webkit-font-smoothing: antialiased;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+            a {
+                color: inherit;
+            }
+            .wrap {
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
 
+            /* Hero, in the feature graphic's look */
+            .hero {
+                background: var(--red);
+                color: #fff;
+                overflow: hidden;
+                flex: 1;
+                display: flex;
+            }
+            .hero .wrap {
+                width: 100%;
+            }
+            .hero .wrap {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                gap: 48px;
+                min-height: 560px;
+                padding-top: 56px;
+                padding-bottom: 0;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                margin-bottom: 28px;
+            }
+            .brand img {
+                width: 72px;
+                height: 72px;
+                border-radius: 18px;
+                box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+            }
+            .brand span {
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+            }
+            h1 {
+                font-size: clamp(38px, 5.4vw, 60px);
+                line-height: 1.04;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                margin: 0 0 18px;
+            }
+            .hero p {
+                font-size: 21px;
+                font-weight: 600;
+                line-height: 1.35;
+                margin: 0 0 32px;
+                max-width: 30em;
+                opacity: 0.95;
+            }
+            .stores {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                padding-bottom: 56px;
+            }
+            .badge {
+                display: inline-block;
+                line-height: 0;
+            }
+            .badge img {
+                height: 56px;
+                width: auto;
+            }
+            /* Google's badge carries its own transparent margin; this scales its artwork to the Apple badge's height */
+            .badge.play img {
+                height: 83px;
+                margin: -13.5px -8px -13.5px -14px;
+            }
+            .phones {
+                position: relative;
+                height: 100%;
+                min-height: 504px;
+                align-self: end;
+            }
+            .phone {
+                position: absolute;
+                width: 250px;
+                border: 8px solid var(--ink);
+                border-radius: 32px;
+                overflow: hidden;
+                background: var(--ink);
+                box-shadow: 0 24px 60px rgba(80, 0, 0, 0.4);
+            }
+            .phone img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+            .phones .back {
+                left: 0;
+                top: 70px;
+                transform: rotate(-8deg);
+            }
+            .phones .front {
+                right: 0;
+                top: 10px;
+                transform: rotate(5deg);
+            }
+
+            /* Footer */
+            footer {
+                padding: 48px 0 56px;
+                font-size: 15px;
+                color: var(--muted);
+            }
+            footer nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 28px;
+                margin-bottom: 20px;
+                font-weight: 700;
+                font-size: 16px;
+            }
+            footer nav a {
+                color: var(--text);
+                text-decoration: none;
+            }
+            footer nav a:hover {
+                color: var(--red);
+            }
+            footer p {
+                margin: 4px 0;
+            }
+
+            @media (max-width: 820px) {
+                .hero .wrap {
+                    grid-template-columns: 1fr;
+                }
+                .hero .wrap {
+                    padding-top: 40px;
+                    min-height: 0;
+                }
+                .stores {
+                    padding-bottom: 0;
+                }
+                .hero p {
+                    font-size: 19px;
+                }
+                .phones {
+                    min-height: 380px;
+                    max-width: 380px;
+                    width: 100%;
+                    margin: 0 auto;
+                    overflow: visible;
+                }
+                .phone {
+                    width: 190px;
+                }
+                .phones .back {
+                    top: 60px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="hero">
+            <div class="wrap">
+                <div>
+                    <div class="brand">
+                        <img src="assets/icon.png" alt="" width="72" height="72" />
+                        <span>London Bus Times</span>
+                    </div>
+                    <h1>Live bus arrivals near you</h1>
+                    <p>See the next buses at the stops around you, then watch your bus move along its route on the map.</p>
+                    <div class="stores">
+                        <a class="badge play" href="https://play.google.com/store/apps/details?id=leon.bustimes"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" /></a>
+                        <a class="badge" href="https://apps.apple.com/gb/app/london-bus-times-live-tracker/id6841847134"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
+                    </div>
+                </div>
+                <div class="phones" aria-hidden="true">
+                    <div class="phone back"><img src="assets/01-nearby-stops.jpg" alt="" width="540" height="1200" /></div>
+                    <div class="phone front"><img src="assets/04-route-live-buses.jpg" alt="" width="540" height="1200" /></div>
+                </div>
+            </div>
+        </header>
+
+
+        <footer>
+            <div class="wrap">
+                <nav>
+                    <a href="support.html">Support</a>
+                    <a href="policy.html">Privacy policy</a>
+                    <a href="delete-data.html">Delete your data</a>
+                    <a href="https://play.google.com/store/apps/details?id=leon.bustimes">Google Play</a>
+                    <a href="https://apps.apple.com/gb/app/london-bus-times-live-tracker/id6841847134">App Store</a>
+                </nav>
+                <p>Powered by TfL Open Data. London Bus Times is an independent app, not made or endorsed by Transport for London.</p>
+            </div>
+        </footer>
+    </body>
+</html>
